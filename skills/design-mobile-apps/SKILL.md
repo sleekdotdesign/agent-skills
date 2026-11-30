@@ -115,4 +115,4 @@ Chat run-level errors (inside `data.error`):
 | `cancelled`                       | Run cancelled via the cancel endpoint                      |
 | `request_message_persist_failed`  | The run failed before reaching the AI; the message was never stored |
 
-For `out_of_credits`, relay `error.url` and wait for the user to resolve it. Follow [Safe retries](designing.md#2-send-a-chat-message) for replay versus a new attempt after either recoverable failure.
+For `out_of_credits`, stop and tell your user in your reply, not in a log line. Quote `error.message` (it says what they've used and what it costs to continue), give `error.url` as a link on its own line, and remind them that what's designed so far stays in their project. Don't retry or work around it until they say they've resolved it. Follow [Safe retries](designing.md#2-send-a-chat-message) for replay versus a new attempt after either recoverable failure.
